@@ -1,0 +1,23 @@
+Global frequency set at 20000000000 ticks per second
+build/X86_MSI/base/statistics.hh:280: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+build/X86_MSI/mem/ruby/structures/VictimCache.cc:19: warn: VictimCache: Params constructor called (m_size=8)
+build/X86_MSI/mem/ruby/structures/VictimCache.cc:19: warn: VictimCache: Params constructor called (m_size=8)
+build/X86_MSI/mem/ruby/structures/VictimCache.cc:19: warn: VictimCache: Params constructor called (m_size=8)
+build/X86_MSI/mem/ruby/structures/VictimCache.cc:19: warn: VictimCache: Params constructor called (m_size=8)
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 22.0.0.2
+gem5 compiled Oct 14 2025 23:12:58
+gem5 started Oct 14 2025 23:13:14
+gem5 executing on 5497fc8648c2, pid 722
+command line: /gem5/build/X86_MSI/gem5.opt -d /gem5/measurement-out/measurement-4 configs/example/ruby_random_test.py --ruby --num-cpus 4 --l1d_size 256B --l1i_size 256B --l2_size 8192B --l1i_assoc 2 --l1d_assoc 2 --l2_assoc 8 --mem-type SimpleMemory --mem-size 1GB --maxloads 1000000
+
+Create system is called in MSI.py
+[DEBUG] Core 0: Created victim cache: <orphan VictimCache>
+[DEBUG] Core 1: Created victim cache: <orphan VictimCache>
+[DEBUG] Core 2: Created victim cache: <orphan VictimCache>
+[DEBUG] Core 3: Created victim cache: <orphan VictimCache>
+build/X86_MSI/sim/simulate.cc:194: info: Entering event queue @ 0.  Starting simulation...
+build/X86_MSI/mem/ruby/system/Sequencer.cc:613: warn: Replacement policy updates recently became the responsibility of SLICC state machines. Make sure to setMRU() near callbacks in .sm files!
+Exiting @ tick 5764059501 because Ruby Tester completed

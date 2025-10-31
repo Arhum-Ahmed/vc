@@ -1,0 +1,74 @@
+scons: Reading SConscript files ...
+Mkdir("/gem5/build/X86_MSI/gem5.build")
+Checking for linker -Wl,--as-needed support... (cached) yes
+Checking for linker -fuse-ld=mold support... (cached) no
+Checking for linker -B/usr/local/libexec/mold support... (cached) yes
+Checking for compiler -Wno-free-nonheap-object support... (cached) yes
+Checking for compiler -gz support... (cached) yes
+Checking for linker -gz support... (cached) yes
+Info: Using Python config: python3-config
+Checking for C header file Python.h... (cached) yes
+Checking Python version... (cached) 3.8.10
+Checking for accept(0,0,0) in C++ library None... (cached) yes
+Checking for zlibVersion() in C++ library z... (cached) yes
+Checking for C library tcmalloc... (cached) yes
+Building in /gem5/build/X86_MSI
+Using saved variables file(s) /gem5/build/X86_MSI/gem5.build/variables
+Checking for shm_open("/test", 0, 0) in C library None... (cached) no
+Checking for shm_open("/test", 0, 0) in C library rt... (cached) yes
+Checking for char temp; backtrace_symbols_fd((void *)&temp, 0, 0) in C library None... (cached) yes
+Checking for C header file linux/kvm.h... (cached) yes
+Checking for timer_create(CLOCK_MONOTONIC, NULL, NULL) in C library None... (cached) yes
+Checking size of struct kvm_xsave ... (cached) yes
+Checking for member exclude_host in struct perf_event_attr...(cached) yes
+Checking for C header file linux/if_tun.h... (cached) yes
+Checking for C header file fenv.h... (cached) yes
+Checking for C header file png.h... (cached) yes
+Checking for clock_nanosleep(0,0,NULL,NULL) in C library None... (cached) yes
+Checking for C header file valgrind/valgrind.h... (cached) no
+Warning: Deprecated namespaces are not supported by this compiler.
+         Please make sure to check the mailing list for deprecation
+         announcements.
+Checking for pkg-config package hdf5-serial... (cached) yes
+Checking for H5Fcreate("", 0, 0, 0) in C library hdf5... (cached) yes
+Checking for H5::H5File("", 0) in C++ library hdf5_cpp... (cached) yes
+Checking for pkg-config package protobuf... (cached) yes
+Checking for GOOGLE_PROTOBUF_VERIFY_VERSION in C++ library protobuf... (cached) yes
+Checking whether __i386__ is declared... (cached) no
+Checking whether __x86_64__ is declared... (cached) yes
+Checking for compiler -Wno-self-assign-overloaded support... (cached) yes
+Checking for compiler -Wno-free-nonheap-object support... (cached) yes
+scons: done reading SConscript files.
+scons: Building targets ...
+ [   SLICC] src/mem/ruby/protocol/msi/MSI.slicc -> X86_MSI/mem/ruby/protocol/AccessPermission.cc, X86_MSI/mem/ruby/protocol/AccessPermission.hh, X86_MSI/mem/ruby/protocol/AccessType.cc, X86_MSI/mem/ruby/protocol/AccessType.hh, X86_MSI/mem/ruby/protocol/CacheRequestType.cc, X86_MSI/mem/ruby/protocol/CacheRequestType.hh, X86_MSI/mem/ruby/protocol/CacheResourceType.cc, X86_MSI/mem/ruby/protocol/CacheResourceType.hh, X86_MSI/mem/ruby/protocol/CoherenceRequestType.cc, X86_MSI/mem/ruby/protocol/CoherenceRequestType.hh, X86_MSI/mem/ruby/protocol/CoherenceResponseType.cc, X86_MSI/mem/ruby/protocol/CoherenceResponseType.hh, X86_MSI/mem/ruby/protocol/DMASequencerRequestType.cc, X86_MSI/mem/ruby/protocol/DMASequencerRequestType.hh, X86_MSI/mem/ruby/protocol/DirectoryMsg.cc, X86_MSI/mem/ruby/protocol/DirectoryMsg.hh, X86_MSI/mem/ruby/protocol/DirectoryRequestType.cc, X86_MSI/mem/ruby/protocol/DirectoryRequestType.hh, X86_MSI/mem/ruby/protocol/Directory_Controller.cc, X86_MSI/mem/ruby/protocol/Directory_Controller.hh, X86_MSI/mem/ruby/protocol/Directory_Controller.py, X86_MSI/mem/ruby/protocol/Directory_Entry.cc, X86_MSI/mem/ruby/protocol/Directory_Entry.hh, X86_MSI/mem/ruby/protocol/Directory_Event.cc, X86_MSI/mem/ruby/protocol/Directory_Event.hh, X86_MSI/mem/ruby/protocol/Directory_State.cc, X86_MSI/mem/ruby/protocol/Directory_State.hh, X86_MSI/mem/ruby/protocol/Directory_TBE.cc, X86_MSI/mem/ruby/protocol/Directory_TBE.hh, X86_MSI/mem/ruby/protocol/Directory_Transitions.cc, X86_MSI/mem/ruby/protocol/Directory_Wakeup.cc, X86_MSI/mem/ruby/protocol/HtmCallbackMode.cc, X86_MSI/mem/ruby/protocol/HtmCallbackMode.hh, X86_MSI/mem/ruby/protocol/HtmFailedInCacheReason.cc, X86_MSI/mem/ruby/protocol/HtmFailedInCacheReason.hh, X86_MSI/mem/ruby/protocol/InvalidateGeneratorStatus.cc, X86_MSI/mem/ruby/protocol/InvalidateGeneratorStatus.hh, X86_MSI/mem/ruby/protocol/L1Cache_CacheEntry.cc, X86_MSI/mem/ruby/protocol/L1Cache_CacheEntry.hh, X86_MSI/mem/ruby/protocol/L1Cache_Controller.cc, X86_MSI/mem/ruby/protocol/L1Cache_Controller.hh, X86_MSI/mem/ruby/protocol/L1Cache_Controller.py, X86_MSI/mem/ruby/protocol/L1Cache_Event.cc, X86_MSI/mem/ruby/protocol/L1Cache_Event.hh, X86_MSI/mem/ruby/protocol/L1Cache_State.cc, X86_MSI/mem/ruby/protocol/L1Cache_State.hh, X86_MSI/mem/ruby/protocol/L1Cache_TBE.cc, X86_MSI/mem/ruby/protocol/L1Cache_TBE.hh, X86_MSI/mem/ruby/protocol/L1Cache_Transitions.cc, X86_MSI/mem/ruby/protocol/L1Cache_Wakeup.cc, X86_MSI/mem/ruby/protocol/L2Cache_CacheEntry.cc, X86_MSI/mem/ruby/protocol/L2Cache_CacheEntry.hh, X86_MSI/mem/ruby/protocol/L2Cache_Controller.cc, X86_MSI/mem/ruby/protocol/L2Cache_Controller.hh, X86_MSI/mem/ruby/protocol/L2Cache_Controller.py, X86_MSI/mem/ruby/protocol/L2Cache_Entry.cc, X86_MSI/mem/ruby/protocol/L2Cache_Entry.hh, X86_MSI/mem/ruby/protocol/L2Cache_Event.cc, X86_MSI/mem/ruby/protocol/L2Cache_Event.hh, X86_MSI/mem/ruby/protocol/L2Cache_RequestType.cc, X86_MSI/mem/ruby/protocol/L2Cache_RequestType.hh, X86_MSI/mem/ruby/protocol/L2Cache_State.cc, X86_MSI/mem/ruby/protocol/L2Cache_State.hh, X86_MSI/mem/ruby/protocol/L2Cache_TBE.cc, X86_MSI/mem/ruby/protocol/L2Cache_TBE.hh, X86_MSI/mem/ruby/protocol/L2Cache_Transitions.cc, X86_MSI/mem/ruby/protocol/L2Cache_Wakeup.cc, X86_MSI/mem/ruby/protocol/LinkDirection.cc, X86_MSI/mem/ruby/protocol/LinkDirection.hh, X86_MSI/mem/ruby/protocol/LockStatus.cc, X86_MSI/mem/ruby/protocol/LockStatus.hh, X86_MSI/mem/ruby/protocol/MachineType.cc, X86_MSI/mem/ruby/protocol/MachineType.hh, X86_MSI/mem/ruby/protocol/MaskPredictorIndex.cc, X86_MSI/mem/ruby/protocol/MaskPredictorIndex.hh, X86_MSI/mem/ruby/protocol/MaskPredictorTraining.cc, X86_MSI/mem/ruby/protocol/MaskPredictorTraining.hh, X86_MSI/mem/ruby/protocol/MaskPredictorType.cc, X86_MSI/mem/ruby/protocol/MaskPredictorType.hh, X86_MSI/mem/ruby/protocol/MemoryControlRequestType.cc, X86_MSI/mem/ruby/protocol/MemoryControlRequestType.hh, X86_MSI/mem/ruby/protocol/MemoryMsg.cc, X86_MSI/mem/ruby/protocol/MemoryMsg.hh, X86_MSI/mem/ruby/protocol/MemoryRequestType.cc, X86_MSI/mem/ruby/protocol/MemoryRequestType.hh, X86_MSI/mem/ruby/protocol/MessageSizeType.cc, X86_MSI/mem/ruby/protocol/MessageSizeType.hh, X86_MSI/mem/ruby/protocol/PrefetchBit.cc, X86_MSI/mem/ruby/protocol/PrefetchBit.hh, X86_MSI/mem/ruby/protocol/RequestMsg.cc, X86_MSI/mem/ruby/protocol/RequestMsg.hh, X86_MSI/mem/ruby/protocol/RequestStatus.cc, X86_MSI/mem/ruby/protocol/RequestStatus.hh, X86_MSI/mem/ruby/protocol/ResponseMsg.cc, X86_MSI/mem/ruby/protocol/ResponseMsg.hh, X86_MSI/mem/ruby/protocol/RubyAccessMode.cc, X86_MSI/mem/ruby/protocol/RubyAccessMode.hh, X86_MSI/mem/ruby/protocol/RubyRequestType.cc, X86_MSI/mem/ruby/protocol/RubyRequestType.hh, X86_MSI/mem/ruby/protocol/SequencerMsg.cc, X86_MSI/mem/ruby/protocol/SequencerMsg.hh, X86_MSI/mem/ruby/protocol/SequencerRequestType.cc, X86_MSI/mem/ruby/protocol/SequencerRequestType.hh, X86_MSI/mem/ruby/protocol/SequencerStatus.cc, X86_MSI/mem/ruby/protocol/SequencerStatus.hh, X86_MSI/mem/ruby/protocol/SeriesRequestGeneratorStatus.cc, X86_MSI/mem/ruby/protocol/SeriesRequestGeneratorStatus.hh, X86_MSI/mem/ruby/protocol/TesterStatus.cc, X86_MSI/mem/ruby/protocol/TesterStatus.hh, X86_MSI/mem/ruby/protocol/TransitionResult.cc, X86_MSI/mem/ruby/protocol/TransitionResult.hh, X86_MSI/mem/ruby/protocol/TriggerMsg.cc, X86_MSI/mem/ruby/protocol/TriggerMsg.hh, X86_MSI/mem/ruby/protocol/Types.hh
+MSI-L1cache.sm:345: Warning: Non-void return ignored, return type is 'bool'
+MSI-L1cache.sm:1061: Warning: Non-void return ignored, return type is 'Tick'
+MSI-L1cache.sm:1065: Warning: Non-void return ignored, return type is 'Tick'
+MSI-L1cache.sm:1069: Warning: Non-void return ignored, return type is 'Tick'
+MSI-L1cache.sm:1073: Warning: Non-void return ignored, return type is 'Tick'
+MSI-L1cache.sm:1077: Warning: Non-void return ignored, return type is 'Tick'
+MSI-L1cache.sm:1081: Warning: Non-void return ignored, return type is 'Tick'
+MSI-L1cache.sm:1089: Warning: Unused action: assertTBEValid, ...
+MSI-L1cache.sm:1093: Warning: Unused action: assertTBEInvalid, ...
+MSI-L1cache.sm:1097: Warning: Unused action: assertCacheEntryValid, ...
+MSI-L1cache.sm:1102: Warning: Unused action: assertCacheEntryInvalid, ...
+MSI-L2cache.sm:212: Warning: Non-void return ignored, return type is 'bool'
+MSI-L2cache.sm:332: Warning: Non-void return ignored, return type is 'AbstractCacheEntry'
+MSI-L2cache.sm:354: Warning: Non-void return ignored, return type is 'AbstractCacheEntry'
+MSI-L2cache.sm:523: Warning: Non-void return ignored, return type is 'Tick'
+MSI-L2cache.sm:640: Warning: Non-void return ignored, return type is 'Tick'
+MSI-L2cache.sm:647: Warning: Non-void return ignored, return type is 'Tick'
+MSI-L2cache.sm:651: Warning: Non-void return ignored, return type is 'Tick'
+MSI-L2cache.sm:655: Warning: Non-void return ignored, return type is 'Tick'
+MSI-L2cache.sm:650: Warning: Unused action: popMemResponseQueue, Pop the memory response queue
+MSI-Directory.sm:188: Warning: Non-void return ignored, return type is 'Tick'
+MSI-Directory.sm:192: Warning: Non-void return ignored, return type is 'Tick'
+ [VER TAGS]  -> X86_MSI/sim/tags.cc
+ [     CXX] X86_MSI/mem/ruby/protocol/L1Cache_Transitions.cc -> .o
+ [     CXX] X86_MSI/base/date.cc -> .o
+ [    LINK]  -> X86_MSI/gem5.opt
+scons: done building targets.
+*** Summary of Warnings ***
+Warning: Deprecated namespaces are not supported by this compiler.
+         Please make sure to check the mailing list for deprecation
+         announcements.

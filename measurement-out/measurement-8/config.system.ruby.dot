@@ -1,0 +1,24 @@
+graph G {
+rankdir=LR;
+"system.ruby.network.routers" [color="#000000", fillcolor="#cce6fc", fontcolor="#000000", fontname=Arial, fontsize=14, label="R 0", shape=Mrecord, style="rounded, filled"];
+"system.ruby.l1_cntrl0" [color="#000000", fillcolor="#e5bcd0", fontcolor="#000000", fontname=Arial, fontsize=14, label=l1_cntrl0, shape=Mrecord, style="rounded, filled"];
+"system.ruby.l1_cntrl0" -- "system.ruby.network.routers";
+"system.ruby.l1_cntrl1" [color="#000000", fillcolor="#e5bcd0", fontcolor="#000000", fontname=Arial, fontsize=14, label=l1_cntrl1, shape=Mrecord, style="rounded, filled"];
+"system.ruby.l1_cntrl1" -- "system.ruby.network.routers";
+"system.ruby.l1_cntrl2" [color="#000000", fillcolor="#e5bcd0", fontcolor="#000000", fontname=Arial, fontsize=14, label=l1_cntrl2, shape=Mrecord, style="rounded, filled"];
+"system.ruby.l1_cntrl2" -- "system.ruby.network.routers";
+"system.ruby.l1_cntrl3" [color="#000000", fillcolor="#e5bcd0", fontcolor="#000000", fontname=Arial, fontsize=14, label=l1_cntrl3, shape=Mrecord, style="rounded, filled"];
+"system.ruby.l1_cntrl3" -- "system.ruby.network.routers";
+"system.ruby.l1_cntrl4" [color="#000000", fillcolor="#e5bcd0", fontcolor="#000000", fontname=Arial, fontsize=14, label=l1_cntrl4, shape=Mrecord, style="rounded, filled"];
+"system.ruby.l1_cntrl4" -- "system.ruby.network.routers";
+"system.ruby.l1_cntrl5" [color="#000000", fillcolor="#e5bcd0", fontcolor="#000000", fontname=Arial, fontsize=14, label=l1_cntrl5, shape=Mrecord, style="rounded, filled"];
+"system.ruby.l1_cntrl5" -- "system.ruby.network.routers";
+"system.ruby.l1_cntrl6" [color="#000000", fillcolor="#e5bcd0", fontcolor="#000000", fontname=Arial, fontsize=14, label=l1_cntrl6, shape=Mrecord, style="rounded, filled"];
+"system.ruby.l1_cntrl6" -- "system.ruby.network.routers";
+"system.ruby.l1_cntrl7" [color="#000000", fillcolor="#e5bcd0", fontcolor="#000000", fontname=Arial, fontsize=14, label=l1_cntrl7, shape=Mrecord, style="rounded, filled"];
+"system.ruby.l1_cntrl7" -- "system.ruby.network.routers";
+"system.ruby.l2_cntrl0" [color="#000000", fillcolor="#e5bcd0", fontcolor="#000000", fontname=Arial, fontsize=14, label=l2_cntrl0, shape=Mrecord, style="rounded, filled"];
+"system.ruby.l2_cntrl0" -- "system.ruby.network.routers";
+"system.ruby.dir_cntrl0" [color="#000000", fillcolor="#e5bcd0", fontcolor="#000000", fontname=Arial, fontsize=14, label=dir_cntrl0, shape=Mrecord, style="rounded, filled"];
+"system.ruby.dir_cntrl0" -- "system.ruby.network.routers";
+}

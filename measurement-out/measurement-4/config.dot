@@ -1,0 +1,2004 @@
+digraph G {
+ranksep="1.3";
+subgraph cluster_root {
+color="#000000";
+fillcolor="#bab6ae";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="root \n: Root";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\full_system&#61;false&#10;\sim_quantum&#61;0&#10;\time_sync_enable&#61;false&#10;\time_sync_period&#61;2000000000&#10;\time_sync_spin_threshold&#61;2000000";
+subgraph cluster_system {
+color="#000000";
+fillcolor="#e4e7eb";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="system \n: System";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="auto_unlink_shared_backstore&#61;false&#10;\cache_line_size&#61;64&#10;\eventq_index&#61;0&#10;\exit_on_work_items&#61;false&#10;\init_param&#61;0&#10;\m5ops_base&#61;0&#10;\mem_mode&#61;timing&#10;\mem_ranges&#61;0:1073741824&#10;\memories&#61;system.mem_ctrls&#10;\mmap_using_noreserve&#61;false&#10;\multi_thread&#61;false&#10;\num_work_ids&#61;16&#10;\readfile&#61;&#10;\redirect_paths&#61;system.redirect_paths0 system.redirect_paths1 system.redirect_paths2&#10;\shadow_rom_ranges&#61;&#10;\shared_backstore&#61;&#10;\symbolfile&#61;&#10;\thermal_components&#61;&#10;\thermal_model&#61;Null&#10;\work_begin_ckpt_count&#61;0&#10;\work_begin_cpu_id_exit&#61;-1&#10;\work_begin_exit_count&#61;0&#10;\work_cpus_ckpt_count&#61;0&#10;\work_end_ckpt_count&#61;0&#10;\work_end_exit_count&#61;0&#10;\work_item_id&#61;-1&#10;\workload&#61;system.workload";
+system_system_port [color="#000000", fillcolor="#b6b8bc", fontcolor="#000000", fontname=Arial, fontsize=14, label=system_port, shape=Mrecord, style="rounded, filled"];
+subgraph cluster_system_workload {
+color="#000000";
+fillcolor="#bab6ae";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="workload \n: StubWorkload";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="byte_order&#61;little&#10;\entry&#61;0&#10;\eventq_index&#61;0&#10;\wait_for_remote_gdb&#61;false";
+}
+
+subgraph cluster_system_dvfs_handler {
+color="#000000";
+fillcolor="#bab6ae";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="dvfs_handler \n: DVFSHandler";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="domains&#61;&#10;\enable&#61;false&#10;\eventq_index&#61;0&#10;\sys_clk_domain&#61;system.clk_domain&#10;\transition_latency&#61;2000000";
+}
+
+subgraph cluster_system_cpu {
+color="#000000";
+fillcolor="#bab6ae";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="cpu \n: RubyTester";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="check_flush&#61;false&#10;\checks_to_complete&#61;1000000&#10;\clk_domain&#61;system.clk_domain&#10;\deadlock_threshold&#61;50000&#10;\eventq_index&#61;0&#10;\num_cpus&#61;4&#10;\power_model&#61;&#10;\power_state&#61;system.cpu.power_state&#10;\system&#61;system&#10;\wakeup_frequency&#61;10";
+system_cpu_cpuInstDataPort [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=cpuInstDataPort, shape=Mrecord, style="rounded, filled"];
+subgraph cluster_system_cpu_power_state {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+}
+
+subgraph cluster_system_voltage_domain {
+color="#000000";
+fillcolor="#bab6ae";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="voltage_domain \n: VoltageDomain";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\voltage&#61;1.0";
+}
+
+subgraph cluster_system_clk_domain {
+color="#000000";
+fillcolor="#bab6ae";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="clk_domain \n: SrcClockDomain";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clock&#61;10&#10;\domain_id&#61;-1&#10;\eventq_index&#61;0&#10;\init_perf_level&#61;0&#10;\voltage_domain&#61;system.voltage_domain";
+}
+
+subgraph cluster_system_ruby {
+color="#000000";
+fillcolor="#bab6ae";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="ruby \n: RubySystem";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="access_backing_store&#61;false&#10;\all_instructions&#61;false&#10;\block_size_bytes&#61;64&#10;\clk_domain&#61;system.ruby.clk_domain&#10;\eventq_index&#61;0&#10;\hot_lines&#61;false&#10;\memory_size_bits&#61;48&#10;\num_of_sequencers&#61;4&#10;\number_of_virtual_networks&#61;6&#10;\omptr_trace&#61;false&#10;\phys_mem&#61;Null&#10;\power_model&#61;&#10;\power_state&#61;system.ruby.power_state&#10;\randomization&#61;false&#10;\system&#61;system&#10;\use_traffic_gen&#61;false";
+subgraph cluster_system_ruby_power_state {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+subgraph cluster_system_ruby_network {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="network \n: SimpleNetwork";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="buffer_size&#61;0&#10;\clk_domain&#61;system.ruby.clk_domain&#10;\control_msg_size&#61;8&#10;\data_msg_size&#61;64&#10;\endpoint_bandwidth&#61;1000000&#10;\eventq_index&#61;0&#10;\ext_links&#61;system.ruby.network.ext_links0 system.ruby.network.ext_links1 system.ruby.network.ext_links2 system.ruby.network.ext_links3 system.ruby.network.ext_links4 system.ruby.network.ext_links5&#10;\int_links&#61;&#10;\netifs&#61;&#10;\number_of_virtual_networks&#61;6&#10;\physical_vnets_bandwidth&#61;&#10;\physical_vnets_channels&#61;&#10;\power_model&#61;&#10;\power_state&#61;system.ruby.network.power_state&#10;\routers&#61;system.ruby.network.routers&#10;\ruby_system&#61;system.ruby&#10;\topology&#61;Crossbar";
+system_ruby_network_in_port [color="#000000", fillcolor="#7f7c77", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+system_ruby_network_out_port [color="#000000", fillcolor="#7f7c77", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+subgraph cluster_system_ruby_network_power_state {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+subgraph cluster_system_ruby_network_routers {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="routers \n: Switch";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_domain&#61;system.ruby.clk_domain&#10;\eventq_index&#61;0&#10;\ext_routing_latency&#61;1&#10;\int_routing_latency&#61;1&#10;\latency&#61;1&#10;\num_processor&#61;4&#10;\port_buffers&#61;system.ruby.network.routers.port_buffers00 system.ruby.network.routers.port_buffers01 system.ruby.network.routers.port_buffers02 system.ruby.network.routers.port_buffers03 system.ruby.network.routers.port_buffers04 system.ruby.network.routers.port_buffers05 system.ruby.network.routers.port_buffers06 system.ruby.network.routers.port_buffers07 system.ruby.network.routers.port_buffers08 system.ruby.network.routers.port_buffers09 system.ruby.network.routers.port_buffers10 system.ruby.network.routers.port_buffers11 system.ruby.network.routers.port_buffers12 system.ruby.network.routers.port_buffers13 system.ruby.network.routers.port_buffers14 system.ruby.network.routers.port_buffers15 system.ruby.network.routers.port_buffers16 system.ruby.network.routers.port_buffers17 system.ruby.network.routers.port_buffers18 system.ruby.network.routers.port_buffers19 system.ruby.network.routers.port_buffers20 system.ruby.network.routers.port_buffers21 system.ruby.network.routers.port_buffers22 system.ruby.network.routers.port_buffers23 system.ruby.network.routers.port_buffers24 system.ruby.network.routers.port_buffers25 system.ruby.network.routers.port_buffers26 system.ruby.network.routers.port_buffers27 system.ruby.network.routers.port_buffers28 system.ruby.network.routers.port_buffers29 system.ruby.network.routers.port_buffers30 system.ruby.network.routers.port_buffers31 system.ruby.network.routers.port_buffers32 system.ruby.network.routers.port_buffers33 system.ruby.network.routers.port_buffers34 system.ruby.network.routers.port_buffers35&#10;\power_model&#61;&#10;\power_state&#61;system.ruby.network.routers.power_state&#10;\resp_bus_slot_width&#61;30&#10;\router_id&#61;0&#10;\routing_unit&#61;system.ruby.network.routers.routing_unit&#10;\tdm_slot_width&#61;30&#10;\virt_nets&#61;6";
+subgraph cluster_system_ruby_network_routers_routing_unit {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="routing_unit \n: WeightBased";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="adaptive_routing&#61;false&#10;\eventq_index&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_power_state {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers00 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers00 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers01 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers01 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers02 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers02 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers03 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers03 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers04 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers04 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers05 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers05 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers06 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers06 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers07 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers07 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers08 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers08 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers09 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers09 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers10 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers10 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers11 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers11 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers12 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers12 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers13 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers13 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers14 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers14 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers15 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers15 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers16 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers16 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers17 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers17 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers18 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers18 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers19 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers19 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers20 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers20 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers21 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers21 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers22 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers22 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers23 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers23 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers24 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers24 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers25 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers25 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers26 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers26 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers27 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers27 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers28 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers28 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers29 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers29 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers30 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers30 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers31 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers31 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers32 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers32 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers33 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers33 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers34 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers34 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_network_routers_port_buffers35 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="port_buffers35 \n: SwitchPortBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+}
+
+subgraph cluster_system_ruby_network_ext_links0 {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="ext_links0 \n: SimpleExtLink";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="bandwidth_factor&#61;16&#10;\eventq_index&#61;0&#10;\ext_node&#61;system.ruby.l1_cntrl0&#10;\int_node&#61;system.ruby.network.routers&#10;\latency&#61;1&#10;\link_id&#61;0&#10;\supported_vnets&#61;&#10;\weight&#61;1";
+}
+
+subgraph cluster_system_ruby_network_ext_links1 {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="ext_links1 \n: SimpleExtLink";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="bandwidth_factor&#61;16&#10;\eventq_index&#61;0&#10;\ext_node&#61;system.ruby.l1_cntrl1&#10;\int_node&#61;system.ruby.network.routers&#10;\latency&#61;1&#10;\link_id&#61;1&#10;\supported_vnets&#61;&#10;\weight&#61;1";
+}
+
+subgraph cluster_system_ruby_network_ext_links2 {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="ext_links2 \n: SimpleExtLink";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="bandwidth_factor&#61;16&#10;\eventq_index&#61;0&#10;\ext_node&#61;system.ruby.l1_cntrl2&#10;\int_node&#61;system.ruby.network.routers&#10;\latency&#61;1&#10;\link_id&#61;2&#10;\supported_vnets&#61;&#10;\weight&#61;1";
+}
+
+subgraph cluster_system_ruby_network_ext_links3 {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="ext_links3 \n: SimpleExtLink";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="bandwidth_factor&#61;16&#10;\eventq_index&#61;0&#10;\ext_node&#61;system.ruby.l1_cntrl3&#10;\int_node&#61;system.ruby.network.routers&#10;\latency&#61;1&#10;\link_id&#61;3&#10;\supported_vnets&#61;&#10;\weight&#61;1";
+}
+
+subgraph cluster_system_ruby_network_ext_links4 {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="ext_links4 \n: SimpleExtLink";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="bandwidth_factor&#61;16&#10;\eventq_index&#61;0&#10;\ext_node&#61;system.ruby.l2_cntrl0&#10;\int_node&#61;system.ruby.network.routers&#10;\latency&#61;1&#10;\link_id&#61;4&#10;\supported_vnets&#61;&#10;\weight&#61;1";
+}
+
+subgraph cluster_system_ruby_network_ext_links5 {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="ext_links5 \n: SimpleExtLink";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="bandwidth_factor&#61;16&#10;\eventq_index&#61;0&#10;\ext_node&#61;system.ruby.dir_cntrl0&#10;\int_node&#61;system.ruby.network.routers&#10;\latency&#61;1&#10;\link_id&#61;5&#10;\supported_vnets&#61;&#10;\weight&#61;1";
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl0 {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="l1_cntrl0 \n: L1Cache_Controller";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="L1Dcache&#61;system.ruby.l1_cntrl0.L1Dcache&#10;\L1Icache&#61;system.ruby.l1_cntrl0.L1Icache&#10;\addr_ranges&#61;0:18446744073709551615&#10;\backInvIn&#61;system.ruby.l1_cntrl0.backInvIn&#10;\buffer_size&#61;0&#10;\busGrantIn&#61;system.ruby.l1_cntrl0.busGrantIn&#10;\busRequestOut&#61;system.ruby.l1_cntrl0.busRequestOut&#10;\cache_access_latency&#61;10&#10;\clk_domain&#61;system.ruby.clk_domain&#10;\cluster_id&#61;0&#10;\downstream_destinations&#61;&#10;\eventq_index&#61;0&#10;\l2_select_num_bits&#61;0&#10;\llc_use_par_rp&#61;false&#10;\mandatoryQueue&#61;system.ruby.l1_cntrl0.mandatoryQueue&#10;\mandatory_queue_latency&#61;10&#10;\number_of_TBEs&#61;1&#10;\power_model&#61;&#10;\power_state&#61;system.ruby.l1_cntrl0.power_state&#10;\profiler&#61;system.ruby.l1_cntrl0.profiler&#10;\recycle_latency&#61;10&#10;\requestIn&#61;system.ruby.l1_cntrl0.requestIn&#10;\requestOut&#61;system.ruby.l1_cntrl0.requestOut&#10;\responseIn&#61;system.ruby.l1_cntrl0.responseIn&#10;\responseOut&#61;system.ruby.l1_cntrl0.responseOut&#10;\ruby_system&#61;system.ruby&#10;\send_evictions&#61;true&#10;\sequencer&#61;system.ruby.l1_cntrl0.sequencer&#10;\system&#61;system&#10;\transitions_per_cycle&#61;16&#10;\triggerQueue&#61;system.ruby.l1_cntrl0.triggerQueue&#10;\upstream_destinations&#61;&#10;\version&#61;0&#10;\victimCache&#61;system.ruby.l1_cntrl0.victimCache";
+subgraph cluster_system_ruby_l1_cntrl0_power_state {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+subgraph cluster_system_ruby_l1_cntrl0_L1Icache {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="L1Icache \n: RubyCache";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="assoc&#61;2&#10;\block_size&#61;0&#10;\dataAccessLatency&#61;1&#10;\dataArrayBanks&#61;1&#10;\eventq_index&#61;0&#10;\is_icache&#61;true&#10;\replacement_policy&#61;system.ruby.l1_cntrl0.L1Icache.replacement_policy&#10;\resourceStalls&#61;false&#10;\ruby_system&#61;system.ruby&#10;\size&#61;256&#10;\start_index_bit&#61;6&#10;\tagAccessLatency&#61;1&#10;\tagArrayBanks&#61;1";
+subgraph cluster_system_ruby_l1_cntrl0_L1Icache_replacement_policy {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="replacement_policy \n: LRURP";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0";
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl0_L1Dcache {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="L1Dcache \n: RubyCache";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="assoc&#61;2&#10;\block_size&#61;0&#10;\dataAccessLatency&#61;1&#10;\dataArrayBanks&#61;1&#10;\eventq_index&#61;0&#10;\is_icache&#61;false&#10;\replacement_policy&#61;system.ruby.l1_cntrl0.L1Dcache.replacement_policy&#10;\resourceStalls&#61;false&#10;\ruby_system&#61;system.ruby&#10;\size&#61;256&#10;\start_index_bit&#61;6&#10;\tagAccessLatency&#61;1&#10;\tagArrayBanks&#61;1";
+subgraph cluster_system_ruby_l1_cntrl0_L1Dcache_replacement_policy {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="replacement_policy \n: LRURP";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0";
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl0_victimCache {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="victimCache \n: VictimCache";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\size&#61;8";
+}
+
+subgraph cluster_system_ruby_l1_cntrl0_profiler {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="profiler \n: CustomProfiler";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0";
+}
+
+subgraph cluster_system_ruby_l1_cntrl0_sequencer {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="sequencer \n: RubySequencer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_domain&#61;system.ruby.clk_domain&#10;\coreid&#61;0&#10;\dcache&#61;system.ruby.l1_cntrl0.L1Dcache&#10;\deadlock_threshold&#61;500000&#10;\eventq_index&#61;0&#10;\garnet_standalone&#61;false&#10;\is_cpu_sequencer&#61;true&#10;\max_outstanding_requests&#61;1&#10;\no_retry_on_stall&#61;true&#10;\power_model&#61;&#10;\power_state&#61;system.ruby.l1_cntrl0.sequencer.power_state&#10;\ruby_system&#61;system.ruby&#10;\support_data_reqs&#61;true&#10;\support_inst_reqs&#61;true&#10;\system&#61;system&#10;\using_ruby_tester&#61;true&#10;\version&#61;0";
+system_ruby_l1_cntrl0_sequencer_in_ports [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_ports, shape=Mrecord, style="rounded, filled"];
+subgraph cluster_system_ruby_l1_cntrl0_sequencer_power_state {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl0_mandatoryQueue {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="mandatoryQueue \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_l1_cntrl0_triggerQueue {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="triggerQueue \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;disabled&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_l1_cntrl0_busGrantIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="busGrantIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl0_busGrantIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl0_requestIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="requestIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl0_requestIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl0_backInvIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="backInvIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl0_backInvIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl0_responseIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="responseIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl0_responseIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl0_busRequestOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="busRequestOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl0_busRequestOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl0_requestOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="requestOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl0_requestOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl0_responseOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="responseOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl0_responseOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl1 {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="l1_cntrl1 \n: L1Cache_Controller";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="L1Dcache&#61;system.ruby.l1_cntrl1.L1Dcache&#10;\L1Icache&#61;system.ruby.l1_cntrl1.L1Icache&#10;\addr_ranges&#61;0:18446744073709551615&#10;\backInvIn&#61;system.ruby.l1_cntrl1.backInvIn&#10;\buffer_size&#61;0&#10;\busGrantIn&#61;system.ruby.l1_cntrl1.busGrantIn&#10;\busRequestOut&#61;system.ruby.l1_cntrl1.busRequestOut&#10;\cache_access_latency&#61;10&#10;\clk_domain&#61;system.ruby.clk_domain&#10;\cluster_id&#61;0&#10;\downstream_destinations&#61;&#10;\eventq_index&#61;0&#10;\l2_select_num_bits&#61;0&#10;\llc_use_par_rp&#61;false&#10;\mandatoryQueue&#61;system.ruby.l1_cntrl1.mandatoryQueue&#10;\mandatory_queue_latency&#61;10&#10;\number_of_TBEs&#61;1&#10;\power_model&#61;&#10;\power_state&#61;system.ruby.l1_cntrl1.power_state&#10;\profiler&#61;system.ruby.l1_cntrl0.profiler&#10;\recycle_latency&#61;10&#10;\requestIn&#61;system.ruby.l1_cntrl1.requestIn&#10;\requestOut&#61;system.ruby.l1_cntrl1.requestOut&#10;\responseIn&#61;system.ruby.l1_cntrl1.responseIn&#10;\responseOut&#61;system.ruby.l1_cntrl1.responseOut&#10;\ruby_system&#61;system.ruby&#10;\send_evictions&#61;true&#10;\sequencer&#61;system.ruby.l1_cntrl1.sequencer&#10;\system&#61;system&#10;\transitions_per_cycle&#61;16&#10;\triggerQueue&#61;system.ruby.l1_cntrl1.triggerQueue&#10;\upstream_destinations&#61;&#10;\version&#61;1&#10;\victimCache&#61;system.ruby.l1_cntrl1.victimCache";
+subgraph cluster_system_ruby_l1_cntrl1_power_state {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+subgraph cluster_system_ruby_l1_cntrl1_L1Icache {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="L1Icache \n: RubyCache";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="assoc&#61;2&#10;\block_size&#61;0&#10;\dataAccessLatency&#61;1&#10;\dataArrayBanks&#61;1&#10;\eventq_index&#61;0&#10;\is_icache&#61;true&#10;\replacement_policy&#61;system.ruby.l1_cntrl1.L1Icache.replacement_policy&#10;\resourceStalls&#61;false&#10;\ruby_system&#61;system.ruby&#10;\size&#61;256&#10;\start_index_bit&#61;6&#10;\tagAccessLatency&#61;1&#10;\tagArrayBanks&#61;1";
+subgraph cluster_system_ruby_l1_cntrl1_L1Icache_replacement_policy {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="replacement_policy \n: LRURP";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0";
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl1_L1Dcache {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="L1Dcache \n: RubyCache";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="assoc&#61;2&#10;\block_size&#61;0&#10;\dataAccessLatency&#61;1&#10;\dataArrayBanks&#61;1&#10;\eventq_index&#61;0&#10;\is_icache&#61;false&#10;\replacement_policy&#61;system.ruby.l1_cntrl1.L1Dcache.replacement_policy&#10;\resourceStalls&#61;false&#10;\ruby_system&#61;system.ruby&#10;\size&#61;256&#10;\start_index_bit&#61;6&#10;\tagAccessLatency&#61;1&#10;\tagArrayBanks&#61;1";
+subgraph cluster_system_ruby_l1_cntrl1_L1Dcache_replacement_policy {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="replacement_policy \n: LRURP";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0";
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl1_victimCache {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="victimCache \n: VictimCache";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\size&#61;8";
+}
+
+subgraph cluster_system_ruby_l1_cntrl1_sequencer {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="sequencer \n: RubySequencer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_domain&#61;system.ruby.clk_domain&#10;\coreid&#61;1&#10;\dcache&#61;system.ruby.l1_cntrl1.L1Dcache&#10;\deadlock_threshold&#61;500000&#10;\eventq_index&#61;0&#10;\garnet_standalone&#61;false&#10;\is_cpu_sequencer&#61;true&#10;\max_outstanding_requests&#61;1&#10;\no_retry_on_stall&#61;true&#10;\power_model&#61;&#10;\power_state&#61;system.ruby.l1_cntrl1.sequencer.power_state&#10;\ruby_system&#61;system.ruby&#10;\support_data_reqs&#61;true&#10;\support_inst_reqs&#61;true&#10;\system&#61;system&#10;\using_ruby_tester&#61;true&#10;\version&#61;1";
+system_ruby_l1_cntrl1_sequencer_in_ports [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_ports, shape=Mrecord, style="rounded, filled"];
+subgraph cluster_system_ruby_l1_cntrl1_sequencer_power_state {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl1_mandatoryQueue {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="mandatoryQueue \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_l1_cntrl1_triggerQueue {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="triggerQueue \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;disabled&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_l1_cntrl1_busGrantIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="busGrantIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl1_busGrantIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl1_requestIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="requestIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl1_requestIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl1_backInvIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="backInvIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl1_backInvIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl1_responseIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="responseIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl1_responseIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl1_busRequestOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="busRequestOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl1_busRequestOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl1_requestOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="requestOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl1_requestOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl1_responseOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="responseOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl1_responseOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl2 {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="l1_cntrl2 \n: L1Cache_Controller";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="L1Dcache&#61;system.ruby.l1_cntrl2.L1Dcache&#10;\L1Icache&#61;system.ruby.l1_cntrl2.L1Icache&#10;\addr_ranges&#61;0:18446744073709551615&#10;\backInvIn&#61;system.ruby.l1_cntrl2.backInvIn&#10;\buffer_size&#61;0&#10;\busGrantIn&#61;system.ruby.l1_cntrl2.busGrantIn&#10;\busRequestOut&#61;system.ruby.l1_cntrl2.busRequestOut&#10;\cache_access_latency&#61;10&#10;\clk_domain&#61;system.ruby.clk_domain&#10;\cluster_id&#61;0&#10;\downstream_destinations&#61;&#10;\eventq_index&#61;0&#10;\l2_select_num_bits&#61;0&#10;\llc_use_par_rp&#61;false&#10;\mandatoryQueue&#61;system.ruby.l1_cntrl2.mandatoryQueue&#10;\mandatory_queue_latency&#61;10&#10;\number_of_TBEs&#61;1&#10;\power_model&#61;&#10;\power_state&#61;system.ruby.l1_cntrl2.power_state&#10;\profiler&#61;system.ruby.l1_cntrl0.profiler&#10;\recycle_latency&#61;10&#10;\requestIn&#61;system.ruby.l1_cntrl2.requestIn&#10;\requestOut&#61;system.ruby.l1_cntrl2.requestOut&#10;\responseIn&#61;system.ruby.l1_cntrl2.responseIn&#10;\responseOut&#61;system.ruby.l1_cntrl2.responseOut&#10;\ruby_system&#61;system.ruby&#10;\send_evictions&#61;true&#10;\sequencer&#61;system.ruby.l1_cntrl2.sequencer&#10;\system&#61;system&#10;\transitions_per_cycle&#61;16&#10;\triggerQueue&#61;system.ruby.l1_cntrl2.triggerQueue&#10;\upstream_destinations&#61;&#10;\version&#61;2&#10;\victimCache&#61;system.ruby.l1_cntrl2.victimCache";
+subgraph cluster_system_ruby_l1_cntrl2_power_state {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+subgraph cluster_system_ruby_l1_cntrl2_L1Icache {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="L1Icache \n: RubyCache";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="assoc&#61;2&#10;\block_size&#61;0&#10;\dataAccessLatency&#61;1&#10;\dataArrayBanks&#61;1&#10;\eventq_index&#61;0&#10;\is_icache&#61;true&#10;\replacement_policy&#61;system.ruby.l1_cntrl2.L1Icache.replacement_policy&#10;\resourceStalls&#61;false&#10;\ruby_system&#61;system.ruby&#10;\size&#61;256&#10;\start_index_bit&#61;6&#10;\tagAccessLatency&#61;1&#10;\tagArrayBanks&#61;1";
+subgraph cluster_system_ruby_l1_cntrl2_L1Icache_replacement_policy {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="replacement_policy \n: LRURP";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0";
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl2_L1Dcache {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="L1Dcache \n: RubyCache";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="assoc&#61;2&#10;\block_size&#61;0&#10;\dataAccessLatency&#61;1&#10;\dataArrayBanks&#61;1&#10;\eventq_index&#61;0&#10;\is_icache&#61;false&#10;\replacement_policy&#61;system.ruby.l1_cntrl2.L1Dcache.replacement_policy&#10;\resourceStalls&#61;false&#10;\ruby_system&#61;system.ruby&#10;\size&#61;256&#10;\start_index_bit&#61;6&#10;\tagAccessLatency&#61;1&#10;\tagArrayBanks&#61;1";
+subgraph cluster_system_ruby_l1_cntrl2_L1Dcache_replacement_policy {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="replacement_policy \n: LRURP";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0";
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl2_victimCache {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="victimCache \n: VictimCache";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\size&#61;8";
+}
+
+subgraph cluster_system_ruby_l1_cntrl2_sequencer {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="sequencer \n: RubySequencer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_domain&#61;system.ruby.clk_domain&#10;\coreid&#61;2&#10;\dcache&#61;system.ruby.l1_cntrl2.L1Dcache&#10;\deadlock_threshold&#61;500000&#10;\eventq_index&#61;0&#10;\garnet_standalone&#61;false&#10;\is_cpu_sequencer&#61;true&#10;\max_outstanding_requests&#61;1&#10;\no_retry_on_stall&#61;true&#10;\power_model&#61;&#10;\power_state&#61;system.ruby.l1_cntrl2.sequencer.power_state&#10;\ruby_system&#61;system.ruby&#10;\support_data_reqs&#61;true&#10;\support_inst_reqs&#61;true&#10;\system&#61;system&#10;\using_ruby_tester&#61;true&#10;\version&#61;2";
+system_ruby_l1_cntrl2_sequencer_in_ports [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_ports, shape=Mrecord, style="rounded, filled"];
+subgraph cluster_system_ruby_l1_cntrl2_sequencer_power_state {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl2_mandatoryQueue {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="mandatoryQueue \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_l1_cntrl2_triggerQueue {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="triggerQueue \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;disabled&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_l1_cntrl2_busGrantIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="busGrantIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl2_busGrantIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl2_requestIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="requestIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl2_requestIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl2_backInvIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="backInvIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl2_backInvIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl2_responseIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="responseIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl2_responseIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl2_busRequestOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="busRequestOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl2_busRequestOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl2_requestOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="requestOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl2_requestOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl2_responseOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="responseOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl2_responseOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl3 {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="l1_cntrl3 \n: L1Cache_Controller";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="L1Dcache&#61;system.ruby.l1_cntrl3.L1Dcache&#10;\L1Icache&#61;system.ruby.l1_cntrl3.L1Icache&#10;\addr_ranges&#61;0:18446744073709551615&#10;\backInvIn&#61;system.ruby.l1_cntrl3.backInvIn&#10;\buffer_size&#61;0&#10;\busGrantIn&#61;system.ruby.l1_cntrl3.busGrantIn&#10;\busRequestOut&#61;system.ruby.l1_cntrl3.busRequestOut&#10;\cache_access_latency&#61;10&#10;\clk_domain&#61;system.ruby.clk_domain&#10;\cluster_id&#61;0&#10;\downstream_destinations&#61;&#10;\eventq_index&#61;0&#10;\l2_select_num_bits&#61;0&#10;\llc_use_par_rp&#61;false&#10;\mandatoryQueue&#61;system.ruby.l1_cntrl3.mandatoryQueue&#10;\mandatory_queue_latency&#61;10&#10;\number_of_TBEs&#61;1&#10;\power_model&#61;&#10;\power_state&#61;system.ruby.l1_cntrl3.power_state&#10;\profiler&#61;system.ruby.l1_cntrl0.profiler&#10;\recycle_latency&#61;10&#10;\requestIn&#61;system.ruby.l1_cntrl3.requestIn&#10;\requestOut&#61;system.ruby.l1_cntrl3.requestOut&#10;\responseIn&#61;system.ruby.l1_cntrl3.responseIn&#10;\responseOut&#61;system.ruby.l1_cntrl3.responseOut&#10;\ruby_system&#61;system.ruby&#10;\send_evictions&#61;true&#10;\sequencer&#61;system.ruby.l1_cntrl3.sequencer&#10;\system&#61;system&#10;\transitions_per_cycle&#61;16&#10;\triggerQueue&#61;system.ruby.l1_cntrl3.triggerQueue&#10;\upstream_destinations&#61;&#10;\version&#61;3&#10;\victimCache&#61;system.ruby.l1_cntrl3.victimCache";
+subgraph cluster_system_ruby_l1_cntrl3_power_state {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+subgraph cluster_system_ruby_l1_cntrl3_L1Icache {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="L1Icache \n: RubyCache";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="assoc&#61;2&#10;\block_size&#61;0&#10;\dataAccessLatency&#61;1&#10;\dataArrayBanks&#61;1&#10;\eventq_index&#61;0&#10;\is_icache&#61;true&#10;\replacement_policy&#61;system.ruby.l1_cntrl3.L1Icache.replacement_policy&#10;\resourceStalls&#61;false&#10;\ruby_system&#61;system.ruby&#10;\size&#61;256&#10;\start_index_bit&#61;6&#10;\tagAccessLatency&#61;1&#10;\tagArrayBanks&#61;1";
+subgraph cluster_system_ruby_l1_cntrl3_L1Icache_replacement_policy {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="replacement_policy \n: LRURP";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0";
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl3_L1Dcache {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="L1Dcache \n: RubyCache";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="assoc&#61;2&#10;\block_size&#61;0&#10;\dataAccessLatency&#61;1&#10;\dataArrayBanks&#61;1&#10;\eventq_index&#61;0&#10;\is_icache&#61;false&#10;\replacement_policy&#61;system.ruby.l1_cntrl3.L1Dcache.replacement_policy&#10;\resourceStalls&#61;false&#10;\ruby_system&#61;system.ruby&#10;\size&#61;256&#10;\start_index_bit&#61;6&#10;\tagAccessLatency&#61;1&#10;\tagArrayBanks&#61;1";
+subgraph cluster_system_ruby_l1_cntrl3_L1Dcache_replacement_policy {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="replacement_policy \n: LRURP";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0";
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl3_victimCache {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="victimCache \n: VictimCache";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\size&#61;8";
+}
+
+subgraph cluster_system_ruby_l1_cntrl3_sequencer {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="sequencer \n: RubySequencer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_domain&#61;system.ruby.clk_domain&#10;\coreid&#61;3&#10;\dcache&#61;system.ruby.l1_cntrl3.L1Dcache&#10;\deadlock_threshold&#61;500000&#10;\eventq_index&#61;0&#10;\garnet_standalone&#61;false&#10;\is_cpu_sequencer&#61;true&#10;\max_outstanding_requests&#61;1&#10;\no_retry_on_stall&#61;true&#10;\power_model&#61;&#10;\power_state&#61;system.ruby.l1_cntrl3.sequencer.power_state&#10;\ruby_system&#61;system.ruby&#10;\support_data_reqs&#61;true&#10;\support_inst_reqs&#61;true&#10;\system&#61;system&#10;\using_ruby_tester&#61;true&#10;\version&#61;3";
+system_ruby_l1_cntrl3_sequencer_in_ports [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_ports, shape=Mrecord, style="rounded, filled"];
+subgraph cluster_system_ruby_l1_cntrl3_sequencer_power_state {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+}
+
+subgraph cluster_system_ruby_l1_cntrl3_mandatoryQueue {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="mandatoryQueue \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_l1_cntrl3_triggerQueue {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="triggerQueue \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;true&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;disabled&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_l1_cntrl3_busGrantIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="busGrantIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl3_busGrantIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl3_requestIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="requestIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl3_requestIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl3_backInvIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="backInvIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl3_backInvIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl3_responseIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="responseIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl3_responseIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl3_busRequestOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="busRequestOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl3_busRequestOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl3_requestOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="requestOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl3_requestOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l1_cntrl3_responseOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="responseOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l1_cntrl3_responseOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+}
+
+subgraph cluster_system_ruby_l2_cntrl0 {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="l2_cntrl0 \n: L2Cache_Controller";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="addr_ranges&#61;0:18446744073709551615&#10;\backInvOut&#61;system.ruby.l2_cntrl0.backInvOut&#10;\buffer_size&#61;0&#10;\cacheMemory&#61;system.ruby.l2_cntrl0.cacheMemory&#10;\cache_access_latency&#61;100&#10;\clk_domain&#61;system.ruby.clk_domain&#10;\cluster_id&#61;0&#10;\directory&#61;system.ruby.l2_cntrl0.directory&#10;\downstream_destinations&#61;&#10;\eventq_index&#61;0&#10;\llc_use_par_rp&#61;false&#10;\mandatory_queue_latency&#61;1&#10;\number_of_TBEs&#61;256&#10;\power_model&#61;&#10;\power_state&#61;system.ruby.l2_cntrl0.power_state&#10;\profiler&#61;system.ruby.l1_cntrl0.profiler&#10;\recycle_latency&#61;10&#10;\requestIn&#61;system.ruby.l2_cntrl0.requestIn&#10;\requestToDir&#61;system.ruby.l2_cntrl0.requestToDir&#10;\responseFromDir&#61;system.ruby.l2_cntrl0.responseFromDir&#10;\responseIn&#61;system.ruby.l2_cntrl0.responseIn&#10;\responseOut&#61;system.ruby.l2_cntrl0.responseOut&#10;\ruby_system&#61;system.ruby&#10;\system&#61;system&#10;\transitions_per_cycle&#61;16&#10;\upstream_destinations&#61;&#10;\version&#61;0";
+subgraph cluster_system_ruby_l2_cntrl0_power_state {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+subgraph cluster_system_ruby_l2_cntrl0_directory {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="directory \n: RubyDirectoryMemory";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="addr_ranges&#61;0:1073741824&#10;\eventq_index&#61;0";
+}
+
+subgraph cluster_system_ruby_l2_cntrl0_cacheMemory {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="cacheMemory \n: RubyCache";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="assoc&#61;8&#10;\block_size&#61;0&#10;\dataAccessLatency&#61;100&#10;\dataArrayBanks&#61;1&#10;\eventq_index&#61;0&#10;\is_icache&#61;false&#10;\replacement_policy&#61;system.ruby.l2_cntrl0.cacheMemory.replacement_policy&#10;\resourceStalls&#61;false&#10;\ruby_system&#61;system.ruby&#10;\size&#61;8192&#10;\start_index_bit&#61;6&#10;\tagAccessLatency&#61;100&#10;\tagArrayBanks&#61;1";
+subgraph cluster_system_ruby_l2_cntrl0_cacheMemory_replacement_policy {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="replacement_policy \n: LRURP";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0";
+}
+
+}
+
+subgraph cluster_system_ruby_l2_cntrl0_busGrantIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="busGrantIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l2_cntrl0_busGrantIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l2_cntrl0_requestIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="requestIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l2_cntrl0_requestIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l2_cntrl0_responseIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="responseIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l2_cntrl0_responseIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l2_cntrl0_backInvOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="backInvOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l2_cntrl0_backInvOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l2_cntrl0_requestOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="requestOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;true&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l2_cntrl0_requestOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l2_cntrl0_responseOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="responseOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l2_cntrl0_responseOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l2_cntrl0_requestToDir {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="requestToDir \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l2_cntrl0_requestToDir_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_l2_cntrl0_responseFromDir {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="responseFromDir \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_l2_cntrl0_responseFromDir_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+}
+
+subgraph cluster_system_ruby_memctrl_clk_domain {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="memctrl_clk_domain \n: DerivedClockDomain";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_divider&#61;3&#10;\clk_domain&#61;system.ruby.clk_domain&#10;\eventq_index&#61;0";
+}
+
+subgraph cluster_system_ruby_dir_cntrl0 {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="dir_cntrl0 \n: Directory_Controller";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="addr_ranges&#61;0:1073741824&#10;\buffer_size&#61;0&#10;\clk_domain&#61;system.ruby.clk_domain&#10;\cluster_id&#61;0&#10;\directory&#61;system.ruby.dir_cntrl0.directory&#10;\downstream_destinations&#61;&#10;\eventq_index&#61;0&#10;\l2_select_num_bits&#61;0&#10;\mandatory_queue_latency&#61;1&#10;\number_of_TBEs&#61;256&#10;\power_model&#61;&#10;\power_state&#61;system.ruby.dir_cntrl0.power_state&#10;\recycle_latency&#61;10&#10;\requestIn&#61;system.ruby.dir_cntrl0.requestIn&#10;\requestToMemory&#61;system.ruby.dir_cntrl0.requestToMemory&#10;\responseFromMemory&#61;system.ruby.dir_cntrl0.responseFromMemory&#10;\responseOut&#61;system.ruby.dir_cntrl0.responseOut&#10;\ruby_system&#61;system.ruby&#10;\system&#61;system&#10;\transitions_per_cycle&#61;16&#10;\upstream_destinations&#61;&#10;\version&#61;0";
+system_ruby_dir_cntrl0_memory_out_port [color="#000000", fillcolor="#7f7c77", fontcolor="#000000", fontname=Arial, fontsize=14, label=memory_out_port, shape=Mrecord, style="rounded, filled"];
+subgraph cluster_system_ruby_dir_cntrl0_power_state {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+subgraph cluster_system_ruby_dir_cntrl0_directory {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="directory \n: RubyDirectoryMemory";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="addr_ranges&#61;0:1073741824&#10;\eventq_index&#61;0";
+}
+
+subgraph cluster_system_ruby_dir_cntrl0_requestIn {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="requestIn \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_dir_cntrl0_requestIn_in_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_dir_cntrl0_responseOut {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="responseOut \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+system_ruby_dir_cntrl0_responseOut_out_port [color="#000000", fillcolor="#6a6863", fontcolor="#000000", fontname=Arial, fontsize=14, label=out_port, shape=Mrecord, style="rounded, filled"];
+}
+
+subgraph cluster_system_ruby_dir_cntrl0_requestToMemory {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="requestToMemory \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+subgraph cluster_system_ruby_dir_cntrl0_responseFromMemory {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="responseFromMemory \n: MessageBuffer";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="allow_zero_latency&#61;false&#10;\buffer_size&#61;0&#10;\eventq_index&#61;0&#10;\max_dequeue_rate&#61;0&#10;\ordered&#61;false&#10;\randomization&#61;ruby_system&#10;\routing_priority&#61;0";
+}
+
+}
+
+subgraph cluster_system_ruby_clk_domain {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="clk_domain \n: SrcClockDomain";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clock&#61;1&#10;\domain_id&#61;-1&#10;\eventq_index&#61;0&#10;\init_perf_level&#61;0&#10;\voltage_domain&#61;system.voltage_domain";
+}
+
+}
+
+subgraph cluster_system_redirect_paths0 {
+color="#000000";
+fillcolor="#bab6ae";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="redirect_paths0 \n: RedirectPath";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="app_path&#61;/proc&#10;\eventq_index&#61;0&#10;\host_paths&#61;/gem5/measurement-out/measurement-4/fs/proc";
+}
+
+subgraph cluster_system_redirect_paths1 {
+color="#000000";
+fillcolor="#bab6ae";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="redirect_paths1 \n: RedirectPath";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="app_path&#61;/sys&#10;\eventq_index&#61;0&#10;\host_paths&#61;/gem5/measurement-out/measurement-4/fs/sys";
+}
+
+subgraph cluster_system_redirect_paths2 {
+color="#000000";
+fillcolor="#bab6ae";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="redirect_paths2 \n: RedirectPath";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="app_path&#61;/tmp&#10;\eventq_index&#61;0&#10;\host_paths&#61;/gem5/measurement-out/measurement-4/fs/tmp";
+}
+
+subgraph cluster_system_sys_port_proxy {
+color="#000000";
+fillcolor="#bab6ae";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="sys_port_proxy \n: RubyPortProxy";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_domain&#61;system.clk_domain&#10;\eventq_index&#61;0&#10;\is_cpu_sequencer&#61;true&#10;\no_retry_on_stall&#61;false&#10;\power_model&#61;&#10;\power_state&#61;system.sys_port_proxy.power_state&#10;\ruby_system&#61;system.ruby&#10;\support_data_reqs&#61;true&#10;\support_inst_reqs&#61;true&#10;\system&#61;system&#10;\using_ruby_tester&#61;false&#10;\version&#61;0";
+system_sys_port_proxy_in_ports [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=in_ports, shape=Mrecord, style="rounded, filled"];
+subgraph cluster_system_sys_port_proxy_power_state {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+}
+
+subgraph cluster_system_mem_ctrls {
+color="#000000";
+fillcolor="#5e5958";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="mem_ctrls \n: SimpleMemory";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="bandwidth&#61;16.000000&#10;\clk_domain&#61;system.clk_domain&#10;\conf_table_reported&#61;true&#10;\eventq_index&#61;0&#10;\image_file&#61;&#10;\in_addr_map&#61;true&#10;\kvm_map&#61;true&#10;\latency&#61;1000&#10;\latency_var&#61;0&#10;\null&#61;false&#10;\power_model&#61;&#10;\power_state&#61;system.mem_ctrls.power_state&#10;\range&#61;0:1073741824";
+system_mem_ctrls_port [color="#000000", fillcolor="#4b4746", fontcolor="#000000", fontname=Arial, fontsize=14, label=port, shape=Mrecord, style="rounded, filled"];
+subgraph cluster_system_mem_ctrls_power_state {
+color="#000000";
+fillcolor="#bab6ae";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="power_state \n: PowerState";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;20000000000&#10;\clk_gate_min&#61;20&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;";
+}
+
+}
+
+}
+
+}
+
+system_system_port -> system_sys_port_proxy_in_ports  [dir=forward];
+system_ruby_network_in_port -> system_ruby_l1_cntrl0_busRequestOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l1_cntrl0_requestOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l1_cntrl0_responseOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l1_cntrl1_busRequestOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l1_cntrl1_requestOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l1_cntrl1_responseOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l1_cntrl2_busRequestOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l1_cntrl2_requestOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l1_cntrl2_responseOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l1_cntrl3_busRequestOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l1_cntrl3_requestOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l1_cntrl3_responseOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l2_cntrl0_backInvOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l2_cntrl0_requestOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l2_cntrl0_responseOut_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_l2_cntrl0_requestToDir_out_port  [dir=back];
+system_ruby_network_in_port -> system_ruby_dir_cntrl0_responseOut_out_port  [dir=back];
+system_ruby_network_out_port -> system_ruby_l1_cntrl0_busGrantIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl0_requestIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl0_backInvIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl0_responseIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl1_busGrantIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl1_requestIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl1_backInvIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl1_responseIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl2_busGrantIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl2_requestIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl2_backInvIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl2_responseIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl3_busGrantIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl3_requestIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl3_backInvIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l1_cntrl3_responseIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l2_cntrl0_busGrantIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l2_cntrl0_requestIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l2_cntrl0_responseIn_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_l2_cntrl0_responseFromDir_in_port  [dir=forward];
+system_ruby_network_out_port -> system_ruby_dir_cntrl0_requestIn_in_port  [dir=forward];
+system_ruby_l1_cntrl0_sequencer_in_ports -> system_cpu_cpuInstDataPort  [dir=back];
+system_ruby_l1_cntrl1_sequencer_in_ports -> system_cpu_cpuInstDataPort  [dir=back];
+system_ruby_l1_cntrl2_sequencer_in_ports -> system_cpu_cpuInstDataPort  [dir=back];
+system_ruby_l1_cntrl3_sequencer_in_ports -> system_cpu_cpuInstDataPort  [dir=back];
+system_ruby_dir_cntrl0_memory_out_port -> system_mem_ctrls_port  [dir=forward];
+}
